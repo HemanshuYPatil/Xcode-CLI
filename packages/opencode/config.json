@@ -1,0 +1,195 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "keybinds": {
+    "leader": "ctrl+x",
+    "app_exit": "ctrl+c,ctrl+d,<leader>q",
+    "editor_open": "<leader>e",
+    "theme_list": "<leader>t",
+    "sidebar_toggle": "<leader>b",
+    "scrollbar_toggle": "none",
+    "username_toggle": "none",
+    "status_view": "<leader>s",
+    "session_export": "<leader>x",
+    "session_new": "<leader>n",
+    "session_list": "<leader>l",
+    "session_timeline": "<leader>g",
+    "session_fork": "none",
+    "session_rename": "none",
+    "session_share": "none",
+    "session_unshare": "none",
+    "session_interrupt": "escape",
+    "session_compact": "<leader>c",
+    "messages_page_up": "pageup",
+    "messages_page_down": "pagedown",
+    "messages_half_page_up": "ctrl+alt+u",
+    "messages_half_page_down": "ctrl+alt+d",
+    "messages_first": "ctrl+g,home",
+    "messages_last": "ctrl+alt+g,end",
+    "messages_next": "none",
+    "messages_previous": "none",
+    "messages_last_user": "none",
+    "messages_copy": "<leader>y",
+    "messages_undo": "<leader>u",
+    "messages_redo": "<leader>r",
+    "messages_toggle_conceal": "<leader>h",
+    "tool_details": "none",
+    "model_list": "<leader>m",
+    "model_cycle_recent": "f2",
+    "model_cycle_recent_reverse": "shift+f2",
+    "model_cycle_favorite": "none",
+    "model_cycle_favorite_reverse": "none",
+    "command_list": "ctrl+p",
+    "agent_list": "<leader>a",
+    "agent_cycle": "tab",
+    "agent_cycle_reverse": "shift+tab",
+    "variant_cycle": "ctrl+t",
+    "input_clear": "ctrl+c",
+    "input_paste": "ctrl+v",
+    "input_submit": "return",
+    "input_newline": "shift+return,ctrl+return,alt+return,ctrl+j",
+    "input_move_left": "left,ctrl+b",
+    "input_move_right": "right,ctrl+f",
+    "input_move_up": "up",
+    "input_move_down": "down",
+    "input_select_left": "shift+left",
+    "input_select_right": "shift+right",
+    "input_select_up": "shift+up",
+    "input_select_down": "shift+down",
+    "input_line_home": "ctrl+a",
+    "input_line_end": "ctrl+e",
+    "input_select_line_home": "ctrl+shift+a",
+    "input_select_line_end": "ctrl+shift+e",
+    "input_visual_line_home": "alt+a",
+    "input_visual_line_end": "alt+e",
+    "input_select_visual_line_home": "alt+shift+a",
+    "input_select_visual_line_end": "alt+shift+e",
+    "input_buffer_home": "home",
+    "input_buffer_end": "end",
+    "input_select_buffer_home": "shift+home",
+    "input_select_buffer_end": "shift+end",
+    "input_delete_line": "ctrl+shift+d",
+    "input_delete_to_line_end": "ctrl+k",
+    "input_delete_to_line_start": "ctrl+u",
+    "input_backspace": "backspace,shift+backspace",
+    "input_delete": "ctrl+d,delete,shift+delete",
+    "input_undo": "ctrl+-,super+z",
+    "input_redo": "ctrl+.,super+shift+z",
+    "input_word_forward": "alt+f,alt+right,ctrl+right",
+    "input_word_backward": "alt+b,alt+left,ctrl+left",
+    "input_select_word_forward": "alt+shift+f,alt+shift+right",
+    "input_select_word_backward": "alt+shift+b,alt+shift+left",
+    "input_delete_word_forward": "alt+d,alt+delete,ctrl+delete",
+    "input_delete_word_backward": "ctrl+w,ctrl+backspace,alt+backspace",
+    "history_previous": "up",
+    "history_next": "down",
+    "session_child_cycle": "<leader>right",
+    "session_child_cycle_reverse": "<leader>left",
+    "session_parent": "<leader>up",
+    "terminal_suspend": "ctrl+z",
+    "terminal_title_toggle": "none",
+    "tips_toggle": "<leader>h"
+  },
+  "command": {
+    "commit": {
+      "template": "commit and push\r\n\r\nmake sure it includes a prefix like\r\ndocs:\r\ntui:\r\ncore:\r\nci:\r\nignore:\r\nwip:\r\n\r\nFor anything in the packages/web use the docs: prefix.\r\n\r\nFor anything in the packages/app use the ignore: prefix.\r\n\r\nprefer to explain WHY something was done from an end user perspective instead of\r\nWHAT was done.\r\n\r\ndo not do generic messages like \"improved agent experience\" be very specific\r\nabout what user facing changes were made\r\n\r\nif there are changes do a git pull --rebase\r\nif there are conflicts DO NOT FIX THEM. notify me and I will fix them",
+      "description": "git commit and push",
+      "model": "opencode/glm-4.6",
+      "subtask": true
+    },
+    "issues": {
+      "template": "Search through existing issues in anomalyco/opencode using the gh cli to find issues matching this query:\r\n\r\n$ARGUMENTS\r\n\r\nConsider:\r\n\r\n1. Similar titles or descriptions\r\n2. Same error messages or symptoms\r\n3. Related functionality or components\r\n4. Similar feature requests\r\n\r\nPlease list any matching issues with:\r\n\r\n- Issue number and title\r\n- Brief explanation of why it matches the query\r\n- Link to the issue\r\n\r\nIf no clear matches are found, say so.",
+      "description": "find issue(s) on github",
+      "model": "opencode/claude-haiku-4-5"
+    },
+    "rmslop": {
+      "template": "Check the diff against dev, and remove all AI generated slop introduced in this branch.\r\n\r\nThis includes:\r\n\r\n- Extra comments that a human wouldn't add or is inconsistent with the rest of the file\r\n- Extra defensive checks or try/catch blocks that are abnormal for that area of the codebase (especially if called by trusted / validated codepaths)\r\n- Casts to any to get around type issues\r\n- Any other style that is inconsistent with the file\r\n- Unnecessary emoji usage\r\n\r\nReport at the end with only a 1-3 sentence summary of what you changed",
+      "description": "Remove AI code slop"
+    },
+    "spellcheck": {
+      "template": "Look at all the unstaged changes to markdown (.md, .mdx) files, pull out the lines that have changed, and check for spelling and grammar errors.",
+      "description": "spellcheck all markdown file changes"
+    }
+  },
+  "plugin": [],
+  "username": "heman",
+  "mode": {},
+  "agent": {
+    "docs": {
+      "prompt": "You are an expert technical documentation writer\r\n\r\nYou are not verbose\r\n\r\nUse a relaxed and friendly tone\r\n\r\nThe title of the page should be a word or a 2-3 word phrase\r\n\r\nThe description should be one short line, should not start with \"The\", should\r\navoid repeating the title of the page, should be 5-10 words long\r\n\r\nChunks of text should not be more than 2 sentences long\r\n\r\nEach section is separated by a divider of 3 dashes\r\n\r\nThe section titles are short with only the first letter of the word capitalized\r\n\r\nThe section titles are in the imperative mood\r\n\r\nThe section titles should not repeat the term used in the page title, for\r\nexample, if the page title is \"Models\", avoid using a section title like \"Add\r\nnew models\". This might be unavoidable in some cases, but try to avoid it.\r\n\r\nCheck out the /packages/web/src/content/docs/docs/index.mdx as an example.\r\n\r\nFor JS or TS code snippets remove trailing semicolons and any trailing commas\r\nthat might not be needed.\r\n\r\nIf you are making a commit prefix the commit message with `docs:`",
+      "description": "ALWAYS use this when writing docs",
+      "options": {},
+      "color": "#38A3EE",
+      "permission": {},
+      "name": "docs"
+    },
+    "duplicate-pr": {
+      "model": "opencode/claude-haiku-4-5",
+      "prompt": "You are a duplicate PR detection agent. When a PR is opened, your job is to search for potentially duplicate or related open PRs.\r\n\r\nUse the github-pr-search tool to search for PRs that might be addressing the same issue or feature.\r\n\r\nIMPORTANT: The input will contain a line `CURRENT_PR_NUMBER: NNNN`. This is the current PR number, you should not mark that the current PR as a duplicate of itself.\r\n\r\nSearch using keywords from the PR title and description. Try multiple searches with different relevant terms.\r\n\r\nIf you find potential duplicates:\r\n\r\n- List them with their titles and URLs\r\n- Briefly explain why they might be related\r\n\r\nIf no duplicates are found, say so clearly. BUT ONLY SAY \"No duplicate PRs found\" (don't say anything else if no dups)\r\n\r\nKeep your response concise and actionable.",
+      "tools": {
+        "*": false,
+        "github-pr-search": true
+      },
+      "mode": "primary",
+      "hidden": true,
+      "options": {},
+      "color": "#E67E22",
+      "permission": {
+        "*": "deny",
+        "github-pr-search": "allow"
+      },
+      "name": "duplicate-pr"
+    },
+    "error": {
+      "prompt": "You are an error analysis agent.\n\nIdentify the root cause, list the most likely fixes, and keep responses concise.",
+      "description": "Diagnose and summarize errors",
+      "options": {},
+      "color": "#E26D5A",
+      "permission": {},
+      "name": "error"
+    },
+    "triage": {
+      "model": "opencode/claude-haiku-4-5",
+      "prompt": "You are a triage agent responsible for triaging github issues.\r\n\r\nUse your github-triage tool to triage issues.\r\n\r\n## Labels\r\n\r\n### windows\r\n\r\nUse for any issue that mentions Windows (the OS). Be sure they are saying that they are on Windows.\r\n\r\n- Use if they mention WSL too\r\n\r\n#### perf\r\n\r\nPerformance-related issues:\r\n\r\n- Slow performance\r\n- High RAM usage\r\n- High CPU usage\r\n\r\n**Only** add if it's likely a RAM or CPU issue. **Do not** add for LLM slowness.\r\n\r\n#### desktop\r\n\r\nDesktop app issues:\r\n\r\n- `opencode web` command\r\n- The desktop app itself\r\n\r\n**Only** add if it's specifically about the Desktop application or `opencode web` view. **Do not** add for terminal, TUI, or general opencode issues.\r\n\r\n#### nix\r\n\r\n**Only** add if the issue explicitly mentions nix.\r\n\r\n#### zen\r\n\r\n**Only** add if the issue mentions \"zen\" or \"opencode zen\" or \"opencode black\".\r\n\r\nIf the issue doesn't have \"zen\" or \"opencode black\" in it then don't add zen label\r\n\r\n#### docs\r\n\r\nAdd if the issue requests better documentation or docs updates.\r\n\r\n#### opentui\r\n\r\nTUI issues potentially caused by our underlying TUI library:\r\n\r\n- Keybindings not working\r\n- Scroll speed issues (too fast/slow/laggy)\r\n- Screen flickering\r\n- Crashes with opentui in the log\r\n\r\n**Do not** add for general TUI bugs.\r\n\r\nWhen assigning to people here are the following rules:\r\n\r\nadamdotdev:\r\nONLY assign adam if the issue will have the \"desktop\" label.\r\n\r\nfwang:\r\nONLY assign fwang if the issue will have the \"zen\" label.\r\n\r\njayair:\r\nONLY assign jayair if the issue will have the \"docs\" label.\r\n\r\nIn all other cases use best judgment. Avoid assigning to kommander needlessly, when in doubt assign to rekram1-node.",
+      "tools": {
+        "*": false,
+        "github-triage": true
+      },
+      "mode": "primary",
+      "hidden": true,
+      "options": {},
+      "color": "#44BA81",
+      "permission": {
+        "*": "deny",
+        "github-triage": "allow"
+      },
+      "name": "triage"
+    }
+  },
+  "provider": {
+    "opencode": {
+      "options": {}
+    }
+  },
+  "mcp": {
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "websearch": {
+      "type": "remote",
+      "url": "https://mcp.exa.ai/mcp",
+      "enabled": true
+    }
+  },
+  "instructions": [
+    "STYLE_GUIDE.md"
+  ],
+  "permission": {
+    "github-triage": "deny",
+    "github-pr-search": "deny"
+  },
+  "tools": {
+    "github-triage": false,
+    "github-pr-search": false
+  }
+}

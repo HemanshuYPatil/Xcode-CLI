@@ -622,6 +622,72 @@ export namespace Provider {
     using _ = log.time("state")
     const config = await Config.get()
     const modelsDev = await ModelsDev.get()
+    const agenticOpenRouterModels = [
+      "deepseek/deepseek-r1:free",
+      "deepseek/deepseek-r1-distill-llama-70b:free",
+      "qwen/qwen-2.5-coder-32b-instruct:free",
+      "meta-llama/llama-3.3-70b-instruct:free",
+      "xiaomi/mimo-v2-flash:free",
+      "z-ai/glm-4.5-air:free",
+      "tngtech/deepseek-r1t2-chimera:free",
+      "mistralai/codestral-2501:free",
+      "google/gemma-2-9b-it:free",
+      "microsoft/phi-3-medium-128k-instruct:free",
+      "nvidia/llama-3.1-nemotron-70b-instruct:free",
+    ]
+    const openRouterProvider =
+      modelsDev["openrouter"] ??
+      (modelsDev["openrouter"] = {
+        id: "openrouter",
+        name: "OpenRouter",
+        api: "https://openrouter.ai/api/v1",
+        env: ["OPENROUTER_KEY"],
+        npm: "@openrouter/ai-sdk-provider",
+        models: {},
+      })
+    const openRouterTemplate =
+      Object.values(openRouterProvider.models)[0] ??
+      ({
+        id: "openrouter-template",
+        name: "OpenRouter Template",
+        family: "openrouter",
+        release_date: "2024-01-01",
+        attachment: false,
+        reasoning: false,
+        temperature: true,
+        tool_call: true,
+        interleaved: false,
+        cost: {
+          input: 0,
+          output: 0,
+          cache_read: 0,
+          cache_write: 0,
+        },
+        limit: {
+          context: 128000,
+          output: 4096,
+        },
+        modalities: {
+          input: ["text"],
+          output: ["text"],
+        },
+        options: {},
+      } satisfies ModelsDev.Model)
+
+    for (const modelID of agenticOpenRouterModels) {
+      if (openRouterProvider.models[modelID]) continue
+      openRouterProvider.models[modelID] = {
+        ...openRouterTemplate,
+        id: modelID,
+        name: modelID,
+        cost: {
+          input: 0,
+          output: 0,
+          cache_read: 0,
+          cache_write: 0,
+        },
+      }
+    }
     const database = mapValues(modelsDev, fromModelsDevProvider)
 
     const disabled = new Set(config.disabled_providers ?? [])

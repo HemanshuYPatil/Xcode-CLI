@@ -494,6 +494,12 @@ export namespace MCP {
       if (!isMcpConfigured(mcp)) continue
       result[key] = s.status[key] ?? { status: "disabled" }
     }
+    // Include dynamically added MCPs not present in config
+    for (const [key, status] of Object.entries(s.status)) {
+      if (!result[key]) {
+        result[key] = status
+      }
+    }
 
     return result
   }

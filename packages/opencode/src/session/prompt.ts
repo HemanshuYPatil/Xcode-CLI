@@ -23,6 +23,7 @@ import { defer } from "../util/defer"
 import { clone } from "remeda"
 import { ToolRegistry } from "../tool/registry"
 import { MCP } from "../mcp"
+import { Installation } from "../installation"
 import { LSP } from "../lsp"
 import { ReadTool } from "../tool/read"
 import { ListTool } from "../tool/ls"
@@ -638,6 +639,18 @@ export namespace SessionPrompt {
     return Provider.defaultModel()
   }
 
+  async function ensureErrorMcp() {
+    const clients = await MCP.clients()
+    if (clients.error) return
+    const command = Installation.isLocal()
+      ? ["bun", "run", "mcp:error"]
+      : ["opencode", "mcp", "error-server"]
+    await MCP.add("error", {
+      type: "local",
+      command,
+    })
+  }
+
   async function resolveTools(input: {
     agent: Agent.Info
     model: Provider.Model
@@ -723,7 +736,17 @@ export namespace SessionPrompt {
       })
     }
 
-    for (const [key, item] of Object.entries(await MCP.tools())) {
+    if (input.agent.name === "error") {
+      await ensureErrorMcp()
+    }
+
+    const mcpTools = await MCP.tools()
+    const filteredMcpTools =
+      input.agent.name === "error"
+        ? mcpTools
+        : Object.fromEntries(Object.entries(mcpTools).filter(([key]) => !key.startsWith("error_")))
+
+    for (const [key, item] of Object.entries(filteredMcpTools)) {
       const execute = item.execute
       if (!execute) continue
 

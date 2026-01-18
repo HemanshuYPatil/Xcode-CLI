@@ -50,9 +50,17 @@ export const ModelsCommand = cmd({
         }
 
         if (args.provider) {
+          if (args.provider.startsWith("opencode")) {
+            UI.error(`Provider not available: ${args.provider}`)
+            return
+          }
           const provider = providers[args.provider]
           if (!provider) {
             UI.error(`Provider not found: ${args.provider}`)
+            return
+          }
+          if (provider.name === "OpenCode Zen") {
+            UI.error(`Provider not available: ${args.provider}`)
             return
           }
 
@@ -60,13 +68,10 @@ export const ModelsCommand = cmd({
           return
         }
 
-        const providerIDs = Object.keys(providers).sort((a, b) => {
-          const aIsOpencode = a.startsWith("opencode")
-          const bIsOpencode = b.startsWith("opencode")
-          if (aIsOpencode && !bIsOpencode) return -1
-          if (!aIsOpencode && bIsOpencode) return 1
-          return a.localeCompare(b)
-        })
+        const providerIDs = Object.keys(providers)
+          .filter((providerID) => !providerID.startsWith("opencode"))
+          .filter((providerID) => providers[providerID]?.name !== "OpenCode Zen")
+          .sort((a, b) => a.localeCompare(b))
 
         for (const providerID of providerIDs) {
           printModels(providerID, args.verbose)

@@ -9,6 +9,7 @@ import { Truncate } from "../tool/truncation"
 import PROMPT_GENERATE from "./generate.txt"
 import PROMPT_COMPACTION from "./prompt/compaction.txt"
 import PROMPT_EXPLORE from "./prompt/explore.txt"
+import PROMPT_ERROR from "./prompt/error.txt"
 import PROMPT_SUMMARY from "./prompt/summary.txt"
 import PROMPT_TITLE from "./prompt/title.txt"
 import { PermissionNext } from "@/permission/next"
@@ -91,6 +92,15 @@ export namespace Agent {
           }),
           user,
         ),
+        mode: "primary",
+        native: true,
+      },
+      error: {
+        name: "error",
+        description: "Error-focused agent for deep research and diagnosis.",
+        permission: PermissionNext.merge(defaults, user),
+        prompt: PROMPT_ERROR,
+        options: {},
         mode: "primary",
         native: true,
       },

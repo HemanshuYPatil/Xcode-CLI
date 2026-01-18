@@ -849,6 +849,7 @@ ToolRegistry.register({
                       titleClass: "capitalize",
                       subtitle: props.input.description,
                     }}
+                    status={props.status}
                     onSubtitleClick={handleSubtitleClick}
                   />
                 }
@@ -879,6 +880,7 @@ ToolRegistry.register({
                 titleClass: "capitalize",
                 subtitle: props.input.description,
               }}
+              status={props.status}
               onSubtitleClick={handleSubtitleClick}
             >
               <div

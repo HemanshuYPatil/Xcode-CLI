@@ -25,23 +25,36 @@ export function DialogMcp() {
   const sdk = useSDK()
   const [, setRef] = createSignal<DialogSelectRef<unknown>>()
   const [loading, setLoading] = createSignal<string | null>(null)
+  const websearchName = "websearch"
+  const websearchConfig = {
+    type: "remote",
+    url: "https://mcp.exa.ai/mcp",
+    enabled: true,
+  } as const
 
   const options = createMemo(() => {
     // Track sync data and loading state to trigger re-render when they change
     const mcpData = sync.data.mcp
     const loadingMcp = loading()
+    const existing = entries(mcpData ?? {})
+    const names = new Set(existing.map(([name]) => name))
+    names.add(websearchName)
+    const sorted = Array.from(names).sort((a, b) => a.localeCompare(b))
+    const byName = new Map(existing)
 
     return pipe(
-      mcpData ?? {},
-      entries(),
-      sortBy(([name]) => name),
-      map(([name, status]) => ({
-        value: name,
-        title: name,
-        description: status.status === "failed" ? "failed" : status.status,
-        footer: <Status enabled={local.mcp.isEnabled(name)} loading={loadingMcp === name} />,
-        category: undefined,
-      })),
+      sorted,
+      map((name) => {
+        const status = byName.get(name)
+        return {
+          value: name,
+          title: name,
+          description: status ? (status.status === "failed" ? "failed" : status.status) : "not configured",
+          footer: <Status enabled={local.mcp.isEnabled(name)} loading={loadingMcp === name} />,
+          category: undefined,
+        }
+      }),
+      sortBy((option) => option.title),
     )
   })
 
@@ -55,7 +68,12 @@ export function DialogMcp() {
 
         setLoading(option.value)
         try {
-          await local.mcp.toggle(option.value)
+          const current = sync.data.mcp?.[option.value]
+          if (option.value === websearchName && !current) {
+            await sdk.client.mcp.add({ name: websearchName, config: websearchConfig })
+          } else {
+            await local.mcp.toggle(option.value)
+          }
           // Refresh MCP status from server
           const status = await sdk.client.mcp.status()
           if (status.data) {

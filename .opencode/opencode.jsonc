@@ -15,6 +15,11 @@
       "type": "remote",
       "url": "https://mcp.context7.com/mcp",
     },
+    "websearch": {
+      "type": "remote",
+      "url": "https://mcp.exa.ai/mcp",
+      "enabled": true,
+    },
   },
   "tools": {
     "github-triage": false,

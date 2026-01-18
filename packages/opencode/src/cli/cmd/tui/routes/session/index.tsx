@@ -1398,10 +1398,32 @@ type ToolProps<T extends Tool.Info> = {
   part: ToolPart
 }
 function GenericTool(props: ToolProps<any>) {
+  const { theme } = useTheme()
+  const output = createMemo(() => {
+    if (!props.output) return ""
+    try {
+      const parsed = JSON.parse(props.output)
+      return JSON.stringify(parsed, null, 2)
+    } catch {
+      return props.output
+    }
+  })
+
   return (
-    <InlineTool icon="⚙" pending="Writing command..." complete={true} part={props.part}>
-      {props.tool} {input(props.input)}
-    </InlineTool>
+    <Switch>
+      <Match when={props.output !== undefined}>
+        <BlockTool title={"# " + props.tool} part={props.part}>
+          <box>
+            <text fg={theme.text}>{output()}</text>
+          </box>
+        </BlockTool>
+      </Match>
+      <Match when={true}>
+        <InlineTool icon="⚙" pending="Running tool..." complete={true} part={props.part}>
+          {props.tool} {input(props.input)}
+        </InlineTool>
+      </Match>
+    </Switch>
   )
 }
 
@@ -1646,11 +1668,61 @@ function List(props: ToolProps<typeof ListTool>) {
 }
 
 function WebFetch(props: ToolProps<typeof WebFetchTool>) {
+  const { theme } = useTheme()
+  const url = createMemo(() => (props.input as any).url ?? "")
+  const output = createMemo(() => stripAnsi((props.output ?? "").trim()))
+  const cleaned = createMemo(() => collapseBlankLines(output()))
+  const [expanded, setExpanded] = createSignal(false)
+  const lines = createMemo(() => cleaned().split("\n"))
+  const overflow = createMemo(() => lines().length > 12)
+  const limited = createMemo(() => {
+    if (expanded() || !overflow()) return output()
+    return [...lines().slice(0, 12), "…"].join("\n")
+  })
+
   return (
-    <InlineTool icon="%" pending="Fetching from the web..." complete={(props.input as any).url} part={props.part}>
-      WebFetch {(props.input as any).url}
-    </InlineTool>
+    <Switch>
+      <Match when={props.output !== undefined}>
+        <BlockTool
+          title={"# WebFetch " + url()}
+          part={props.part}
+          onClick={overflow() ? () => setExpanded((prev) => !prev) : undefined}
+        >
+          <box gap={1}>
+            <text fg={theme.text}>{collapseBlankLines(limited())}</text>
+            <Show when={overflow()}>
+              <text fg={theme.textMuted}>{expanded() ? "Click to collapse" : "Click to expand"}</text>
+            </Show>
+          </box>
+        </BlockTool>
+      </Match>
+      <Match when={true}>
+        <InlineTool icon="%" pending="Fetching from the web..." complete={url()} part={props.part}>
+          WebFetch {url()}
+        </InlineTool>
+      </Match>
+    </Switch>
   )
+}
+
+function collapseBlankLines(value: string) {
+  const lines = value.split("\n")
+  const trimmed: string[] = []
+  let emptyStreak = 0
+  for (const line of lines) {
+    const isEmpty = line.trim().length === 0
+    if (isEmpty) {
+      emptyStreak += 1
+      if (emptyStreak > 1) continue
+      trimmed.push("")
+      continue
+    }
+    emptyStreak = 0
+    trimmed.push(line)
+  }
+  while (trimmed.length && trimmed[0] === "") trimmed.shift()
+  while (trimmed.length && trimmed[trimmed.length - 1] === "") trimmed.pop()
+  return trimmed.join("\n")
 }
 
 function CodeSearch(props: ToolProps<any>) {

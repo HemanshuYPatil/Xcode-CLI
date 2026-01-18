@@ -210,8 +210,9 @@ export const { use: useLocal, provider: LocalProvider } = createSimpleContext({
           }
           const provider = sync.data.provider.find((x) => x.id === value.providerID)
           const info = provider?.models[value.modelID]
+          const providerName = provider?.name === "OpenCode Zen" ? "" : provider?.name ?? value.providerID
           return {
-            provider: provider?.name ?? value.providerID,
+            provider: providerName,
             model: info?.name ?? value.modelID,
             reasoning: info?.capabilities?.reasoning ?? false,
           }

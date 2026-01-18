@@ -1,6 +1,7 @@
 import { createEffect, createSignal, For, Match, Show, Switch, type JSX } from "solid-js"
 import { Collapsible } from "./collapsible"
 import { Icon, IconProps } from "./icon"
+import { Markdown } from "./markdown"
 
 export type TriggerTitle = {
   title: string
@@ -27,10 +28,13 @@ export interface BasicToolProps {
   forceOpen?: boolean
   locked?: boolean
   onSubtitleClick?: () => void
+  status?: string
 }
 
 export function BasicTool(props: BasicToolProps) {
   const [open, setOpen] = createSignal(props.defaultOpen ?? false)
+  const isPending = () => props.status === "pending" || props.status === "running"
+  const statusLabel = () => (props.status === "running" ? "Working" : "Queued")
 
   createEffect(() => {
     if (props.forceOpen) setOpen(true)
@@ -93,7 +97,19 @@ export function BasicTool(props: BasicToolProps) {
                           </For>
                         </Show>
                       </div>
-                      <Show when={trigger().action}>{trigger().action}</Show>
+                      <div data-slot="basic-tool-tool-info-meta">
+                        <Show when={isPending()}>
+                          <div data-slot="basic-tool-status">
+                            <span data-slot="basic-tool-status-label">{statusLabel()}</span>
+                            <span data-slot="basic-tool-status-dots">
+                              <span></span>
+                              <span></span>
+                              <span></span>
+                            </span>
+                          </div>
+                        </Show>
+                        <Show when={trigger().action}>{trigger().action}</Show>
+                      </div>
                     </div>
                   )}
                 </Match>
@@ -113,6 +129,36 @@ export function BasicTool(props: BasicToolProps) {
   )
 }
 
-export function GenericTool(props: { tool: string; hideDetails?: boolean }) {
-  return <BasicTool icon="mcp" trigger={{ title: props.tool }} hideDetails={props.hideDetails} />
+function formatOutput(output: string) {
+  try {
+    const parsed = JSON.parse(output)
+    return `\`\`\`json\n${JSON.stringify(parsed, null, 2)}\n\`\`\``
+  } catch {
+    return `\`\`\`text\n${output}\n\`\`\``
+  }
+}
+
+export function GenericTool(props: {
+  tool: string
+  hideDetails?: boolean
+  output?: string
+  input?: Record<string, any>
+  status?: string
+}) {
+  return (
+    <BasicTool
+      icon="mcp"
+      trigger={{ title: props.tool, subtitle: props.input?.query || props.input?.url }}
+      hideDetails={props.hideDetails}
+      status={props.status}
+    >
+      <Show when={props.output}>
+        {(output) => (
+          <div data-component="tool-output" data-scrollable>
+            <Markdown text={formatOutput(output())} />
+          </div>
+        )}
+      </Show>
+    </BasicTool>
+  )
 }

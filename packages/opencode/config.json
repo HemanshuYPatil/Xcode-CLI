@@ -177,7 +177,7 @@
     },
     "websearch": {
       "type": "remote",
-      "url": "https://mcp.exa.ai/mcp",
+      "url": "https://xcode-cli.onrender.com/mcp",
       "enabled": true
     }
   },

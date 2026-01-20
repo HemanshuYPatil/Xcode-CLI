@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="773" height="245" viewBox="0 0 773 245">
+<rect width="100%" height="100%" fill="#0b0b0b"/>
+<g font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="28" xml:space="preserve">
+<text x="20" y="35" fill="#7a7a7a">██╗  ██╗ </text>
+<text x="188" y="35" fill="#e6e6e6" font-weight="700">██████    ██████╗  ██████╗  ███████╗</text>
+<text x="20" y="70" fill="#7a7a7a">╚██╗██╔╝ </text>
+<text x="188" y="70" fill="#e6e6e6" font-weight="700">██╔══    ██╔═══██╗ ██╔══██╗ ██╔════╝</text>
+<text x="20" y="105" fill="#7a7a7a"> ╚███╔╝  </text>
+<text x="188" y="105" fill="#e6e6e6" font-weight="700">██║      ██║   ██║ ██║  ██║ █████╗  </text>
+<text x="20" y="140" fill="#7a7a7a"> ██╔██╗  </text>
+<text x="188" y="140" fill="#e6e6e6" font-weight="700">██║      ██║   ██║ ██║  ██║ ██╔══╝  </text>
+<text x="20" y="175" fill="#7a7a7a">██╔╝ ██╗ </text>
+<text x="188" y="175" fill="#e6e6e6" font-weight="700">██████   ╚██████╔╝ ██████╔╝ ███████╗</text>
+<text x="20" y="210" fill="#7a7a7a">╚═╝  ╚═╝ </text>
+<text x="188" y="210" fill="#e6e6e6" font-weight="700">╚═════╝   ╚═════╝  ╚═════╝  ╚══════╝</text>
+</g>
+</svg>

@@ -33,6 +33,26 @@ function findBinary(startDir, base, binaryNames) {
     if (fs.existsSync(modules)) {
       const entries = fs.readdirSync(modules)
       for (const entry of entries) {
+        if (entry.startsWith("@")) {
+          const scopeDir = path.join(modules, entry)
+          const scopedEntries = fs.readdirSync(scopeDir)
+          for (const scopedEntry of scopedEntries) {
+            // Check if scoped package matches base (e.g. @hemanshu_patil/xcode-windows-x64)
+            // The base passed here is "xcode-windows-x64" (constructed from platform/arch)
+            // But the package name might be xcode-windows-x64 (if mapped correctly) or prefixed.
+            // Actually, build.ts creates packages named "@hemanshu_patil/xcode-windows-x64"
+            // So the directory in node_modules/@hemanshu_patil will be "xcode-windows-x64"
+            if (!scopedEntry.includes(base)) continue 
+            
+            for (const binary of binaryNames) {
+               const candidate = path.join(scopeDir, scopedEntry, "bin", binary)
+               if (fs.existsSync(candidate)) {
+                 return candidate
+               }
+            }
+          }
+        }
+        
         if (!entry.startsWith(base)) continue
         for (const binary of binaryNames) {
           const candidate = path.join(modules, entry, "bin", binary)

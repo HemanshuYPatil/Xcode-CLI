@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
 import { $ } from "bun"
+import fs from "node:fs"
 import pkg from "../package.json"
 import { Script } from "@opencode-ai/script"
 import { fileURLToPath } from "url"
@@ -9,21 +10,23 @@ process.chdir(dir)
 
 const { binaries } = await import("./build.ts")
 {
-  const name = `${pkg.name}-${process.platform}-${process.arch}`
-  console.log(`smoke test: running dist/${name}/bin/opencode --version`)
-  await $`./dist/${name}/bin/opencode --version`
+  const platform = process.platform === "win32" ? "windows" : process.platform
+  const name = `${pkg.name}-${platform}-${process.arch}`
+  const bin = process.platform === "win32" ? "opencode.exe" : "opencode"
+  console.log(`smoke test: running dist/${name}/bin/${bin} --version`)
+  await $`./dist/${name}/bin/${bin} --version`
 }
 
 await $`mkdir -p ./dist/${pkg.name}`
-await $`cp -r ./bin ./dist/${pkg.name}/bin`
-await $`cp ./script/postinstall.mjs ./dist/${pkg.name}/postinstall.mjs`
+fs.cpSync("./bin", `./dist/${pkg.name}/bin`, { recursive: true });
+fs.cpSync("./script/postinstall.mjs", `./dist/${pkg.name}/postinstall.mjs`);
 
 await Bun.file(`./dist/${pkg.name}/package.json`).write(
   JSON.stringify(
     {
-      name: pkg.name + "-ai",
+      name: pkg.name,
       bin: {
-        [pkg.name]: `./bin/${pkg.name}`,
+        "xcode": "./bin/xcode",
       },
       scripts: {
         postinstall: "bun ./postinstall.mjs || node ./postinstall.mjs",
@@ -44,12 +47,14 @@ const tasks = Object.entries(binaries).map(async ([name]) => {
   }
   await $`bun pm pack`.cwd(`./dist/${name}`)
   for (const tag of tags) {
-    await $`npm publish *.tgz --access public --tag ${tag}`.cwd(`./dist/${name}`)
+    const otp = process.env.NPM_OTP ? `--otp=${process.env.NPM_OTP}` : ""
+    await $`npm publish *.tgz --access public --tag ${tag} ${otp}`.cwd(`./dist/${name}`)
   }
 })
 await Promise.all(tasks)
 for (const tag of tags) {
-  await $`cd ./dist/${pkg.name} && bun pm pack && npm publish *.tgz --access public --tag ${tag}`
+  const otp = process.env.NPM_OTP ? `--otp=${process.env.NPM_OTP}` : ""
+  await $`cd ./dist/${pkg.name} && bun pm pack && npm publish *.tgz --access public --tag ${tag} ${otp}`
 }
 
 if (!Script.preview) {

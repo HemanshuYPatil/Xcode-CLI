@@ -6,7 +6,15 @@ import { Check, Copy } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
-const installOptions = [
+type InstallOption = {
+  id: string
+  label: string
+  protocol: string
+  highlight: string
+  suffix?: string
+}
+
+const installOptions: InstallOption[] = [
   {
     id: "npm",
     label: "npm",

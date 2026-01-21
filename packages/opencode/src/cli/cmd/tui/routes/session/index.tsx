@@ -1372,6 +1372,9 @@ function ToolPart(props: { last: boolean; part: ToolPart; message: AssistantMess
         <Match when={props.part.tool === "task"}>
           <Task {...toolprops} />
         </Match>
+        <Match when={props.part.tool === "ui_generate"}>
+          <UiGenerate {...toolprops} />
+        </Match>
         <Match when={props.part.tool === "patch"}>
           <Patch {...toolprops} />
         </Match>
@@ -1793,6 +1796,43 @@ function Task(props: ToolProps<typeof TaskTool>) {
         >
           <span style={{ fg: theme.text }}>{Locale.titlecase(props.input.subagent_type ?? "unknown")}</span> Task "
           {props.input.description}"
+        </InlineTool>
+      </Match>
+    </Switch>
+  )
+}
+
+function UiGenerate(props: ToolProps<any>) {
+  const { theme } = useTheme()
+  const steps = () => (props.metadata.steps as { id?: string; title?: string; status?: string }[]) ?? []
+  const current = () => props.metadata.currentStep as string | undefined
+  const editorUrl = () => props.metadata.editorUrl as string | undefined
+
+  return (
+    <Switch>
+      <Match when={steps().length}>
+        <BlockTool title="# UI Generation" part={props.part}>
+          <box gap={1}>
+            <Show when={current()}>
+              <text fg={theme.textMuted}>Current: {current()}</text>
+            </Show>
+            <box>
+              <For each={steps()}>
+                {(step) => (
+                  <TodoItem status={step.status ?? "pending"} content={step.title ?? "Step"} />
+                )}
+              </For>
+            </box>
+            <Show when={editorUrl()}>
+              <text fg={theme.textMuted}>Editor URL</text>
+              <text fg={theme.text}>{editorUrl()}</text>
+            </Show>
+          </box>
+        </BlockTool>
+      </Match>
+      <Match when={true}>
+        <InlineTool icon="⚙" pending="Generating UI..." complete={props.output} part={props.part}>
+          ui_generate
         </InlineTool>
       </Match>
     </Switch>

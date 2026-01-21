@@ -656,7 +656,7 @@ export namespace Provider {
         reasoning: false,
         temperature: true,
         tool_call: true,
-        interleaved: false,
+        interleaved: undefined,
         cost: {
           input: 0,
           output: 0,

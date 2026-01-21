@@ -405,3 +405,220 @@ body {
   border-color: rgba(255, 255, 255, 0.3);
   color: var(--color-text-strong);
 }
+
+.ui-editor-shell {
+  padding: 0 var(--padding);
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.ui-editor-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.ui-editor-label {
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+.ui-editor-title {
+  margin: 0.3rem 0 0.2rem;
+  font-size: 1.75rem;
+  color: var(--color-text-strong);
+}
+
+.ui-editor-subtitle {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.ui-editor-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-muted);
+  background: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.ui-editor-status.completed {
+  color: var(--color-success);
+  border-color: rgba(48, 209, 88, 0.4);
+}
+
+.ui-editor-status.failed {
+  color: var(--color-danger);
+  border-color: rgba(255, 69, 58, 0.4);
+}
+
+.ui-editor-spinner {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: var(--color-accent);
+  animation: ui-spin 1s linear infinite;
+}
+
+.ui-editor-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.ui-frame-list {
+  border-radius: 16px;
+  border: 1px solid var(--color-border-muted);
+  background: var(--color-bg-surface);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ui-frame-list-title {
+  margin: 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.ui-frame-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ui-frame-item {
+  text-align: left;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: var(--color-bg-elevated);
+  padding: 0.9rem 1rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.ui-frame-item:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.ui-frame-item.active {
+  border-color: var(--color-accent);
+  background: rgba(0, 122, 255, 0.12);
+  color: var(--color-text-strong);
+}
+
+.ui-frame-item-title {
+  font-size: 0.95rem;
+}
+
+.ui-frame-item-meta {
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-text-muted);
+}
+
+.ui-frame-preview {
+  border-radius: 16px;
+  border: 1px solid var(--color-border-muted);
+  background: var(--color-bg-surface);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ui-frame-preview-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--color-border-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ui-frame-preview-label {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.ui-frame-preview-title {
+  margin: 0.5rem 0 0;
+  font-size: 1.2rem;
+  color: var(--color-text-strong);
+}
+
+.ui-frame-preview-body {
+  padding: 1.5rem;
+  background: var(--color-bg);
+}
+
+.ui-frame-iframe {
+  width: 100%;
+  height: 480px;
+  border: 1px solid var(--color-border-muted);
+  border-radius: 16px;
+  background: var(--color-bg);
+}
+
+.ui-frame-code {
+  padding: 1.5rem;
+  border-top: 1px solid var(--color-border-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ui-frame-code-editor {
+  width: 100%;
+  min-height: 180px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-muted);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-secondary);
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  resize: vertical;
+}
+
+.ui-frame-empty {
+  padding: 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 960px) {
+  .ui-editor-shell {
+    padding: 0 1.5rem;
+  }
+
+  .ui-editor-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -19,7 +19,19 @@ type StatusResponse = {
   error?: string
 }
 
-export const UiGenerateTool = Tool.define("ui_generate", {
+type UiGenerateMetadata = {
+  status: string
+  projectId?: string
+  editorUrl?: string
+  currentStep?: string
+  steps?: { id: string; title: string; status: string }[]
+  frameCount?: number
+  readyFrames?: number
+  loadingFrames?: number
+  elapsedMs?: number
+}
+
+export const UiGenerateTool = Tool.define<typeof parameters, UiGenerateMetadata>("ui_generate", {
   description:
     "Generate UI frames using the xcode-web Inngest pipeline, wait for completion, and return the editor URL.",
   parameters,

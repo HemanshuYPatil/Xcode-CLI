@@ -653,10 +653,10 @@ export namespace Provider {
         family: "openrouter",
         release_date: "2024-01-01",
         attachment: false,
-        reasoning: undefined,
+        reasoning: false,
         temperature: true,
         tool_call: true,
-        interleaved: false,
+        interleaved: undefined,
         cost: {
           input: 0,
           output: 0,
